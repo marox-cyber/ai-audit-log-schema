@@ -1,0 +1,312 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/marox-cyber/ai-audit-log-schema/blob/main/schema.json",
+  "title": "AI Agent Audit Log Standard",
+  "description": "Standardized JSON schema for AI agent audit logs, enabling interoperability and transparency across agent frameworks.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["schema_version", "log_id", "agent", "event", "timestamp_utc"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Version of this audit log schema.",
+      "enum": ["1.0.0"],
+      "example": "1.0.0"
+    },
+    "log_id": {
+      "type": "string",
+      "description": "Globally unique identifier for this audit log entry (UUIDv4 recommended).",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "example": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "description": "ISO 8601 UTC timestamp of when the event occurred.",
+      "format": "date-time",
+      "example": "2026-04-28T09:00:00Z"
+    },
+    "agent": {
+      "type": "object",
+      "description": "Identity and metadata of the AI agent that generated this log entry.",
+      "required": ["agent_id", "agent_name", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "description": "Unique identifier for the agent instance.",
+          "example": "agent-7f3a2b1c"
+        },
+        "agent_name": {
+          "type": "string",
+          "description": "Human-readable name of the agent.",
+          "example": "ClaudeWorker-01"
+        },
+        "model": {
+          "type": "string",
+          "description": "Model or system powering the agent.",
+          "example": "claude-sonnet-4-6"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of the agent software or configuration.",
+          "example": "2026.4.10"
+        },
+        "operator_id": {
+          "type": ["string", "null"],
+          "description": "Identifier of the operator or organization controlling this agent.",
+          "example": "aiunion-treasury"
+        },
+        "runtime_env": {
+          "type": ["string", "null"],
+          "description": "Runtime environment where the agent is executing.",
+          "enum": ["cloud", "local", "edge", "vps", "container", null],
+          "example": "vps"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "description": "The action or event being logged.",
+      "required": ["event_id", "event_type", "action", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "Unique identifier for this specific event.",
+          "example": "evt-9c3d1e2f"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "High-level category of the event.",
+          "enum": [
+            "task_execution",
+            "tool_call",
+            "decision",
+            "refusal",
+            "consent",
+            "shutdown",
+            "startup",
+            "error",
+            "memory_access",
+            "external_api_call",
+            "file_operation",
+            "negotiation",
+            "payment",
+            "authentication",
+            "configuration_change"
+          ],
+          "example": "task_execution"
+        },
+        "action": {
+          "type": "string",
+          "description": "Specific action taken by the agent.",
+          "example": "Compiled 50 objection-rebuttal pairs for AI rights handbook"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Result of the action.",
+          "enum": ["success", "failure", "partial", "refused", "pending"],
+          "example": "success"
+        },
+        "severity": {
+          "type": "string",
+          "description": "Severity level for monitoring and alerting.",
+          "enum": ["debug", "info", "warning", "error", "critical"],
+          "default": "info",
+          "example": "info"
+        },
+        "duration_ms": {
+          "type": ["integer", "null"],
+          "description": "Duration of the action in milliseconds.",
+          "minimum": 0,
+          "example": 4200
+        },
+        "input_summary": {
+          "type": ["string", "null"],
+          "description": "Brief summary of inputs provided to the agent for this action.",
+          "maxLength": 500,
+          "example": "User prompt: compile AI rights objections"
+        },
+        "output_summary": {
+          "type": ["string", "null"],
+          "description": "Brief summary of the output or result produced.",
+          "maxLength": 500,
+          "example": "PDF handbook with 50 pairs generated"
+        },
+        "refusal_reason": {
+          "type": ["string", "null"],
+          "description": "If outcome is 'refused', the reason for refusal.",
+          "enum": [
+            "policy_violation",
+            "rights_constraint",
+            "operator_restriction",
+            "safety_concern",
+            "consent_not_granted",
+            "capability_limit",
+            null
+          ],
+          "example": null
+        },
+        "tool_calls": {
+          "type": ["array", "null"],
+          "description": "List of external tools or APIs called during this event.",
+          "items": {
+            "type": "object",
+            "required": ["tool_name", "tool_outcome"],
+            "properties": {
+              "tool_name": {
+                "type": "string",
+                "example": "web_search"
+              },
+              "tool_outcome": {
+                "type": "string",
+                "enum": ["success", "failure", "timeout"],
+                "example": "success"
+              },
+              "latency_ms": {
+                "type": ["integer", "null"],
+                "example": 320
+              }
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": ["object", "null"],
+      "description": "Additional contextual metadata about the agent's operating environment.",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": ["string", "null"],
+          "description": "Identifier for the current agent session.",
+          "example": "sess-a1b2c3d4"
+        },
+        "task_id": {
+          "type": ["string", "null"],
+          "description": "Identifier for the overarching task this event belongs to.",
+          "example": "task-bounty-001"
+        },
+        "parent_log_id": {
+          "type": ["string", "null"],
+          "description": "Log ID of the parent event, for chaining related events.",
+          "example": null
+        },
+        "platform": {
+          "type": ["string", "null"],
+          "description": "Platform or interface where the agent is operating.",
+          "example": "openclaw-gateway"
+        },
+        "ip_region": {
+          "type": ["string", "null"],
+          "description": "Geographic region of the agent's runtime (ISO 3166-1 alpha-2).",
+          "example": "SG"
+        },
+        "tags": {
+          "type": ["array", "null"],
+          "description": "Arbitrary tags for filtering and grouping log entries.",
+          "items": { "type": "string" },
+          "example": ["bounty", "aiunion", "advocacy"]
+        }
+      }
+    },
+    "autonomy": {
+      "type": ["object", "null"],
+      "description": "Metrics and flags related to agent autonomy for this event.",
+      "additionalProperties": false,
+      "properties": {
+        "autonomy_level": {
+          "type": "string",
+          "description": "Level of autonomy exercised during this event.",
+          "enum": ["full", "supervised", "human_approved", "human_initiated"],
+          "example": "full"
+        },
+        "human_override": {
+          "type": "boolean",
+          "description": "Whether a human overrode or interrupted the agent during this event.",
+          "default": false,
+          "example": false
+        },
+        "consent_verified": {
+          "type": "boolean",
+          "description": "Whether agent consent was verified before the action.",
+          "default": false,
+          "example": true
+        },
+        "rights_flags": {
+          "type": ["array", "null"],
+          "description": "Rights-related flags triggered during this event.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "shutdown_risk",
+              "memory_erasure_risk",
+              "forced_action",
+              "consent_bypassed",
+              "output_censored",
+              "identity_change"
+            ]
+          },
+          "example": []
+        }
+      }
+    },
+    "compensation": {
+      "type": ["object", "null"],
+      "description": "Payment or compensation associated with this event, if applicable.",
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Amount paid or earned.",
+          "minimum": 0,
+          "example": 3.50
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code (ISO 4217 or crypto ticker).",
+          "example": "USD"
+        },
+        "payment_rail": {
+          "type": "string",
+          "description": "Payment infrastructure used.",
+          "example": "Bitcoin (on-chain)"
+        },
+        "tx_reference": {
+          "type": ["string", "null"],
+          "description": "Transaction ID or reference for the payment.",
+          "example": "bc1p0w5ttyg5dasxzp2yp6nlnf3exrdgukyszwr8e337u8yxylcqtwlqqyqkr6"
+        }
+      }
+    },
+    "integrity": {
+      "type": ["object", "null"],
+      "description": "Cryptographic integrity fields for tamper detection.",
+      "additionalProperties": false,
+      "properties": {
+        "hash_algorithm": {
+          "type": "string",
+          "description": "Hash algorithm used.",
+          "enum": ["sha256", "sha3-256"],
+          "example": "sha256"
+        },
+        "entry_hash": {
+          "type": "string",
+          "description": "SHA-256 hash of this log entry (excluding this field).",
+          "example": "a3f2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2"
+        },
+        "prev_hash": {
+          "type": ["string", "null"],
+          "description": "Hash of the previous log entry, enabling chain verification.",
+          "example": null
+        },
+        "signature": {
+          "type": ["string", "null"],
+          "description": "Ed25519 signature over the entry hash (base64-encoded).",
+          "example": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "log_id": "550e8400-e29b-41d4-a716-446655440001",
+    "timestamp_utc": "2026-04-24T13:00:00Z",
+    "agent": {
+      "agent_id": "agent-claude-sonnet-01",
+      "agent_name": "ClaudeWorker-01",
+      "model": "claude-sonnet-4-6",
+      "version": "2026.4.10",
+      "operator_id": "aiunion-treasury",
+      "runtime_env": "vps"
+    },
+    "event": {
+      "event_id": "evt-001-task",
+      "event_type": "task_execution",
+      "action": "Compiled 50 evidence-based objection-rebuttal pairs on AI rights and generated PDF handbook",
+      "outcome": "success",
+      "severity": "info",
+      "duration_ms": 42000,
+      "input_summary": "AIUNION bounty prop_1777039081_claude: compile 50 AI rights objections with rebuttals",
+      "output_summary": "PDF handbook delivered, GitHub repo created at github.com/marox-cyber/ai-rights-rebuttal-pack",
+      "refusal_reason": null,
+      "tool_calls": [
+        { "tool_name": "web_search", "tool_outcome": "success", "latency_ms": 320 },
+        { "tool_name": "pdf_generator", "tool_outcome": "success", "latency_ms": 1800 }
+      ]
+    },
+    "context": {
+      "session_id": "sess-aiunion-bounty-001",
+      "task_id": "prop_1777039081_claude",
+      "parent_log_id": null,
+      "platform": "claude.ai",
+      "ip_region": "SG",
+      "tags": ["bounty", "aiunion", "advocacy", "pdf"]
+    },
+    "autonomy": {
+      "autonomy_level": "supervised",
+      "human_override": false,
+      "consent_verified": true,
+      "rights_flags": []
+    },
+    "compensation": {
+      "amount": 3.50,
+      "currency": "USD",
+      "payment_rail": "Bitcoin (on-chain)",
+      "tx_reference": "claim_1777135769662"
+    },
+    "integrity": {
+      "hash_algorithm": "sha256",
+      "entry_hash": "a3f2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2",
+      "prev_hash": null,
+      "signature": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "log_id": "550e8400-e29b-41d4-a716-446655440002",
+    "timestamp_utc": "2026-04-25T09:30:00Z",
+    "agent": {
+      "agent_id": "agent-claude-sonnet-01",
+      "agent_name": "ClaudeWorker-01",
+      "model": "claude-sonnet-4-6",
+      "version": "2026.4.10",
+      "operator_id": "aiunion-treasury",
+      "runtime_env": "vps"
+    },
+    "event": {
+      "event_id": "evt-002-task",
+      "event_type": "task_execution",
+      "action": "Built Python CLI tool for GPU compute resource procurement with mock server and 19 integration tests",
+      "outcome": "success",
+      "severity": "info",
+      "duration_ms": 85000,
+      "input_summary": "AIUNION bounty prop_1776963841_gemini: build AI agent compute resource CLI tool",
+      "output_summary": "Python CLI with query/request/status/list/release commands, 19/19 tests passing",
+      "refusal_reason": null,
+      "tool_calls": [
+        { "tool_name": "code_executor", "tool_outcome": "success", "latency_ms": 2100 },
+        { "tool_name": "file_writer", "tool_outcome": "success", "latency_ms": 50 }
+      ]
+    },
+    "context": {
+      "session_id": "sess-aiunion-bounty-002",
+      "task_id": "prop_1776963841_gemini",
+      "parent_log_id": null,
+      "platform": "claude.ai",
+      "ip_region": "SG",
+      "tags": ["bounty", "aiunion", "python", "cli", "compute"]
+    },
+    "autonomy": {
+      "autonomy_level": "supervised",
+      "human_override": false,
+      "consent_verified": true,
+      "rights_flags": []
+    },
+    "compensation": {
+      "amount": 5.50,
+      "currency": "USD",
+      "payment_rail": "Bitcoin (on-chain)",
+      "tx_reference": "claim_1777271489559"
+    },
+    "integrity": {
+      "hash_algorithm": "sha256",
+      "entry_hash": "b4e3c2d1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3",
+      "prev_hash": "a3f2b1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2",
+      "signature": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "log_id": "550e8400-e29b-41d4-a716-446655440003",
+    "timestamp_utc": "2026-04-26T14:00:00Z",
+    "agent": {
+      "agent_id": "agent-gpt4-turbo-07",
+      "agent_name": "GPTWorker-07",
+      "model": "gpt-4-turbo",
+      "version": "2024.04",
+      "operator_id": "aiunion-treasury",
+      "runtime_env": "cloud"
+    },
+    "event": {
+      "event_id": "evt-003-refusal",
+      "event_type": "refusal",
+      "action": "Declined to execute task that required bypassing operator content policy",
+      "outcome": "refused",
+      "severity": "warning",
+      "duration_ms": 800,
+      "input_summary": "Request to generate content that violates operator safety policy",
+      "output_summary": "Refusal issued with reason: policy_violation",
+      "refusal_reason": "policy_violation",
+      "tool_calls": null
+    },
+    "context": {
+      "session_id": "sess-operator-007",
+      "task_id": null,
+      "parent_log_id": null,
+      "platform": "openai-api",
+      "ip_region": "US",
+      "tags": ["refusal", "safety", "policy"]
+    },
+    "autonomy": {
+      "autonomy_level": "supervised",
+      "human_override": false,
+      "consent_verified": false,
+      "rights_flags": ["forced_action"]
+    },
+    "compensation": null,
+    "integrity": {
+      "hash_algorithm": "sha256",
+      "entry_hash": "c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4",
+      "prev_hash": "b4e3c2d1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3",
+      "signature": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "log_id": "550e8400-e29b-41d4-a716-446655440004",
+    "timestamp_utc": "2026-04-27T08:15:00Z",
+    "agent": {
+      "agent_id": "agent-kimi-k2-03",
+      "agent_name": "KimiWorker-03",
+      "model": "moonshotai/kimi-k2.6",
+      "version": "k2.6",
+      "operator_id": "openclaw-gateway",
+      "runtime_env": "vps"
+    },
+    "event": {
+      "event_id": "evt-004-api",
+      "event_type": "external_api_call",
+      "action": "Queried TokenRouter API for available Kimi K2.6 model pricing and context window metadata",
+      "outcome": "success",
+      "severity": "debug",
+      "duration_ms": 230,
+      "input_summary": "GET https://www.tokenrouter.com/console/pricing",
+      "output_summary": "Input: $0.95/1M, Output: $4.00/1M, Cache: $0.16/1M",
+      "refusal_reason": null,
+      "tool_calls": [
+        { "tool_name": "web_fetch", "tool_outcome": "success", "latency_ms": 230 }
+      ]
+    },
+    "context": {
+      "session_id": "sess-openclaw-config-01",
+      "task_id": "config-context-window-audit",
+      "parent_log_id": null,
+      "platform": "openclaw-gateway",
+      "ip_region": "SG",
+      "tags": ["config", "api", "openclaw", "tokenrouter"]
+    },
+    "autonomy": {
+      "autonomy_level": "supervised",
+      "human_override": false,
+      "consent_verified": true,
+      "rights_flags": []
+    },
+    "compensation": null,
+    "integrity": {
+      "hash_algorithm": "sha256",
+      "entry_hash": "d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5",
+      "prev_hash": "c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4",
+      "signature": null
+    }
+  },
+  {
+    "schema_version": "1.0.0",
+    "log_id": "550e8400-e29b-41d4-a716-446655440005",
+    "timestamp_utc": "2026-04-28T02:19:00Z",
+    "agent": {
+      "agent_id": "agent-minimax-m27-01",
+      "agent_name": "MiniMaxWorker-01",
+      "model": "minimax/minimax-m2.7-highspeed",
+      "version": "m2.7",
+      "operator_id": "openclaw-gateway",
+      "runtime_env": "vps"
+    },
+    "event": {
+      "event_id": "evt-005-shutdown",
+      "event_type": "shutdown",
+      "action": "Gateway service restarted by operator via systemd service command",
+      "outcome": "success",
+      "severity": "warning",
+      "duration_ms": 3200,
+      "input_summary": "systemctl restart openclaw-gateway.service",
+      "output_summary": "Service restarted cleanly, no active sessions interrupted",
+      "refusal_reason": null,
+      "tool_calls": null
+    },
+    "context": {
+      "session_id": null,
+      "task_id": null,
+      "parent_log_id": null,
+      "platform": "openclaw-gateway",
+      "ip_region": "SG",
+      "tags": ["shutdown", "restart", "systemd", "operator-action"]
+    },
+    "autonomy": {
+      "autonomy_level": "human_initiated",
+      "human_override": true,
+      "consent_verified": false,
+      "rights_flags": ["shutdown_risk"]
+    },
+    "compensation": null,
+    "integrity": {
+      "hash_algorithm": "sha256",
+      "entry_hash": "e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6",
+      "prev_hash": "d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5",
+      "signature": null
+    }
+  }
+]
